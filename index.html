@@ -1,4 +1,68 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Home | Roberto Steri</title><link rel="stylesheet" href="assets/style.css"></head>
 <body><header><div class="inside"><a class="brand" href="index.html">Roberto Steri</a><nav aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="research.html">Research</a><a href="teaching.html">Teaching</a><a href="discussions.html">Discussions</a><a href="media.html">Media</a><a href="coap.html">COAP Initiative</a></nav></div></header>
-<main><section class="home"><img class="portrait" src="assets/portrait.webp" alt="Portrait of Roberto Steri"><div class="profile"><h1>Roberto Steri</h1><p class="position">Associate Professor of Finance<br>University of Luxembourg</p><p class="contact">6 Rue Richard Coudenhove-Kalergi<br>L-1359 Luxembourg<br>roberto dot steri at uni dot lu</p><div class="links"><a href="https://scholar.google.com/citations?user=lyrw8PkAAAAJ&amp;hl=en">Google Scholar</a><a href="https://www.linkedin.com/in/roberto-steri-03467a4b">LinkedIn</a><a href="https://x.com/steri_roberto">X</a></div><a class="cv" href="CV.pdf">Curriculum Vitae (PDF)</a></div></section><section class="coming"><h2>Coming Next</h2><p class="muted">Upcoming events will be posted here.</p></section></main><footer>Roberto Steri · University of Luxembourg</footer></body></html>
+<main><section class="home"><img class="portrait" src="assets/portrait.webp" alt="Portrait of Roberto Steri"><div class="profile"><h1>Roberto Steri</h1><p class="position">Associate Professor of Finance<br>University of Luxembourg</p><p class="contact">6 Rue Richard Coudenhove-Kalergi<br>L-1359 Luxembourg<br>roberto dot steri at uni dot lu</p><div class="links"><a href="https://scholar.google.com/citations?user=lyrw8PkAAAAJ&amp;hl=en">Google Scholar</a><a href="https://www.linkedin.com/in/roberto-steri-03467a4b">LinkedIn</a><a href="https://x.com/steri_roberto">X</a></div><a class="cv" href="CV.pdf">Curriculum Vitae (PDF)</a></div></section><section class="coming"><h2>Coming Next</h2><p class="muted">Upcoming events will be posted here.</p></section></main><footer>Roberto Steri · University of Luxembourg<style>
+.analytics-settings{font:inherit;color:var(--accent);background:none;border:0;text-decoration:underline;cursor:pointer;padding:0;margin-left:12px}
+.analytics-panel{margin-top:12px;border:1px solid var(--line);padding:16px;background:#fff;max-width:680px}
+.analytics-panel p{margin:0 0 10px}
+.analytics-panel button{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--accent);padding:6px 12px;cursor:pointer;margin:0 8px 0 0}
+</style>
+<button id="analytics-settings" class="analytics-settings" type="button" aria-controls="analytics-panel" aria-expanded="false" hidden>Privacy settings</button>
+<section id="analytics-panel" class="analytics-panel" aria-label="Analytics preferences" hidden>
+<p>This site uses optional Google Analytics to measure visits, pages viewed and interactions such as PDF downloads. If you accept, Google may receive device, browser and usage information and set analytics cookies. Advertising features are disabled in this site's tag. Your choice is saved for 180 days and can be changed here at any time. Declining does not affect access.</p>
+<p><a href="https://policies.google.com/technologies/partner-sites">How Google uses data</a> · Contact: roberto dot steri at uni dot lu.</p>
+<button type="button" id="analytics-accept">Accept analytics</button>
+<button type="button" id="analytics-reject">Reject analytics</button>
+</section>
+<script>
+(function(){
+  if(location.protocol !== 'https:' || location.hostname !== 'robertosteri.github.io') return;
+  const id = 'G-MET3CXCYM4', key = 'rs-analytics-consent-v1';
+  const panel = document.getElementById('analytics-panel');
+  const settings = document.getElementById('analytics-settings');
+  let loaded = false, preference = null;
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    if(saved && saved.expires > Date.now() && ['accept','reject'].includes(saved.choice)) preference = saved.choice;
+  } catch(e) {}
+  function show(open){panel.hidden = !open; settings.setAttribute('aria-expanded', String(open));}
+  function start(){
+    if(loaded) return;
+    loaded = true;
+    window['ga-disable-' + id] = false;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){window.dataLayer.push(arguments);};
+    window.gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    window.gtag('consent','update',{analytics_storage:'granted'});
+    window.gtag('js',new Date());
+    window.gtag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false});
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.appendChild(tag);
+  }
+  function stop(){
+    window['ga-disable-' + id] = true;
+    for(const entry of document.cookie.split(';')){
+      const name = entry.split('=')[0].trim();
+      if(name === '_ga' || name.startsWith('_ga_')){
+        document.cookie = name+'=; Max-Age=0; Path=/; Secure; SameSite=Lax';
+        document.cookie = name+'=; Max-Age=0; Path=/; Domain='+location.hostname+'; Secure; SameSite=Lax';
+      }
+    }
+  }
+  function choose(choice){
+    preference = choice;
+    try{localStorage.setItem(key,JSON.stringify({choice,expires:Date.now()+180*86400000}));}catch(e){}
+    show(false);
+    if(choice === 'accept') start();
+    else {stop(); if(loaded) location.reload();}
+  }
+  settings.hidden = false;
+  settings.addEventListener('click',()=>show(panel.hidden));
+  document.getElementById('analytics-accept').addEventListener('click',()=>choose('accept'));
+  document.getElementById('analytics-reject').addEventListener('click',()=>choose('reject'));
+  if(preference === 'accept') start();
+  else {stop(); if(!preference) show(true);}
+})();
+</script></footer></body></html>
